@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black text-white;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+}
+
+.light-mode {
+  background-color: white !important;
+  color: #18181b !important;
+}
+
+.light-mode main {
+  background-color: transparent !important;
+}
+
+.light-mode .bg-zinc-900,
+.light-mode .bg-zinc-900\/50,
+.light-mode .bg-black\/50,
+.light-mode .bg-black {
+  background-color: #f4f4f5 !important;
+  border-color: #e4e4e7 !important;
+  color: #18181b !important;
+}
+
+.light-mode .text-white,
+.light-mode .text-gray-300,
+.light-mode .text-gray-400 {
+  color: #18181b !important;
+}
+
+.light-mode .text-gray-500 {
+  color: #52525b !important;
+}
+
+.light-mode .text-primary {
+  color: #926a00 !important;
+  /* Darker gold for light mode */
+}
+
+.light-mode .bg-primary {
+  background-color: #D4AF37 !important;
+  color: black !important;
+}
+
+.light-mode .border-primary\/20 {
+  border-color: rgba(146, 106, 0, 0.3) !important;
+}
+
+.light-mode .bg-primary\/10 {
+  background-color: rgba(212, 175, 55, 0.15) !important;
+}
+
+.light-mode input,
+.light-mode select,
+.light-mode textarea {
+  background-color: white !important;
+  border-color: #d4d4d8 !important;
+  color: black !important;
+}
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+/* Aesthetic Enhancements */
+.premium-card {
+  @apply transition-all duration-500;
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.3);
+}
+
+.premium-card:hover {
+  box-shadow: 0 20px 40px -20px rgba(212, 175, 55, 0.2);
+  transform: translateY(-5px);
+}
+
+.lighting-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.lighting-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.lighting-effect:hover::after {
+  opacity: 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 10px;
+}
+
+.light-mode ::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
